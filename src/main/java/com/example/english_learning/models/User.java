@@ -2,13 +2,15 @@ package com.example.english_learning.models;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Data
 @Entity
 @Table(name = "users")
+@Data
 public class User {
 
     @Id

@@ -36,8 +36,8 @@ public class SwaggerConfig {
                         .description("API documentation for the English Learning application")
                         .version("1.0.0")
                         .contact(new Contact()
-                                .name("Pham Trung Kien")
-                                .email("phamkien20122004@gmail.com")
+                                .name("Thieu Duc Kien")
+                                .email("thieukien24@gmail.com")
                         )
                 );
     }

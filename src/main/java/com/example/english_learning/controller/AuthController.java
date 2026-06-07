@@ -67,10 +67,10 @@ public class AuthController {
         return authService.getUserById(id);
     }
 
-    @GetMapping("/all")
-    public List<User> getAllUser() {
-        return authService.getUserAll();
-    }
+                    @GetMapping("/all")
+                    public List<User> getAllUser() {
+                        return authService.getUserAll();
+                    }
 
     // ==================== DELETE USER BY ID (ADMIN ONLY) ====================
     @DeleteMapping("/{id}")
