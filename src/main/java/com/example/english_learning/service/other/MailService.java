@@ -12,11 +12,19 @@ public class MailService {
     private final JavaMailSender mailSender;
 
     public void sendOtp(String toEmail, String otp) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(toEmail);
-        message.setSubject("Mã OTP xác nhận quên mật khẩu");
-        message.setText("Mã OTP của bạn là: " + otp
-                + "\nThời gian hiệu lực của mã OTP là 5 phút.");
-        mailSender.send(message);
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setTo(toEmail);
+            message.setSubject("Mã OTP xác nhận quên mật khẩu");
+            message.setText(
+                    "Mã OTP của bạn là: " + otp +
+                            "\nThời gian hiệu lực là 5 phút."
+            );
+
+            mailSender.send(message);
+        } catch (Exception e) {
+            e.printStackTrace();   // In ra lỗi thật
+            throw e;
+        }
     }
 }
