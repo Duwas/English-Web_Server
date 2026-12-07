@@ -46,18 +46,11 @@ public class SubmitQuizController {
             @PathVariable Long exerciseId,
             @RequestParam("audio") MultipartFile audio) {
 
-        List<String> supportedTypes = List.of(
-                "audio/mpeg",
-                "audio/wav",
-                "audio/x-wav",
-                "audio/mp4"
-        );
-
         String contentType = audio.getContentType();
-        if (contentType == null || !supportedTypes.contains(contentType)) {
+        if (contentType == null || (!contentType.startsWith("audio/") && !contentType.startsWith("video/"))) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Chỉ chấp nhận file audio hợp lệ (MP3, WAV, MP4)"
+                    "Chỉ chấp nhận file audio hoặc video hợp lệ"
             );
         }
 

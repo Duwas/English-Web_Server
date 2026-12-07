@@ -28,11 +28,11 @@ public class Exercise {
     @Column(name = "group_word")
     private Integer groupWord;
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "TEXT")
     private String title;
     private int type; // 0:Single Choice 1:Multiple Choice 2: Dropdown 3:Điền chữ / Text Input 4:Nói
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
 

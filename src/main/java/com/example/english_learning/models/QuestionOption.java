@@ -22,7 +22,7 @@ public class QuestionOption {
     @JoinColumn(name = "question_id", nullable = true)
     private Question question;
 
-    @Column(name = "option_text", columnDefinition = "NVARCHAR(MAX)")
+    @Column(name = "option_text", columnDefinition = "TEXT")
     private String optionText;
 
     @Column(name = "is_correct")

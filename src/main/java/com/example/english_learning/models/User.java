@@ -17,16 +17,16 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(columnDefinition = "NVARCHAR(30)")
+    @Column(length = 30)
     private String name;
     @Column(unique = true)
     private String email;
     private String password;
     private String phone;
     private LocalDate birthday;
-    @Column(columnDefinition = "NVARCHAR(10)")
+    @Column(length = 10)
     private String gender;
-    @Column(columnDefinition = "NVARCHAR(50)")
+    @Column(length = 50)
     private String address;
     private String avatarUrl;
     private String role = "USER";

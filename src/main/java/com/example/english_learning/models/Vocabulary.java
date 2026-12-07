@@ -20,10 +20,10 @@ public class Vocabulary {
     @Column(length = 50)
     private String pos; // Part of Speech: noun, verb, adj, adv...
 
-    @Column(length = 200, columnDefinition = "NVARCHAR(255)")
+    @Column(length = 255)
     private String pron; // phiên âm
 
-    @Column(columnDefinition = "NVARCHAR(255)")
+    @Column(length = 255)
     private String meaningVn; // nghĩa tiếng Việt
 
     @Column(length = 200)
@@ -36,10 +36,10 @@ public class Vocabulary {
     @JoinColumn(name = "topic_id", nullable = true)
     private Topic topic; // liên kết tới bảng topics
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "TEXT")
     private String exampleEn; // ví dụ tiếng Anh
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "TEXT")
     private String exampleVn; // ví dụ tiếng Việt
 
     @Column(name = "group_word")

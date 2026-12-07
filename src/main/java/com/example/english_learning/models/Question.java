@@ -30,7 +30,7 @@ public class Question {
     @JoinColumn(name = "exercise_id", nullable = true)
     private Exercise exercise;
 
-    @Column(name = "question_text", columnDefinition = "NVARCHAR(MAX)")
+    @Column(name = "question_text", columnDefinition = "TEXT")
     private String questionText;
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore

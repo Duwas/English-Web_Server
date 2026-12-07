@@ -29,10 +29,10 @@ public class Topic {
     @JoinColumn(name = "level_id")
     private Level level;
 
-    @Column(nullable = false, columnDefinition = "NVARCHAR(MAX)")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String name;
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "TEXT")
     private String description;
     private String imageUrl = null;
 
