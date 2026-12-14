@@ -86,8 +86,8 @@ public class MailService {
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 throw new RuntimeException("Webhook mail failed with status " + response.statusCode() + ": " + response.body());
             }
-            if (response.body() != null && response.body().contains("\"ok\":false")) {
-                throw new RuntimeException("Webhook mail error: " + response.body());
+            if (response.body() == null || !response.body().contains("\"ok\":true")) {
+                throw new RuntimeException("Webhook mail did not return ok=true (check Apps Script deploy/permissions): " + response.body());
             }
         } catch (Exception e) {
             e.printStackTrace();
