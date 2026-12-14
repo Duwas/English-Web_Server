@@ -40,7 +40,7 @@ public class MailService {
 
     public void sendOtp(String toEmail, String otp) {
         String subject = "Mã OTP xác nhận tài khoản";
-        String text = "Mã OTP của bạn là: " + otp + "\nThời gian hiệu lực là 5 phút.";
+        String text = "Mã OTP của bạn là: " + otp + "\nThời gian hiệu lực là 10 phút.";
 
         if (mailWebhookUrl != null && !mailWebhookUrl.isBlank()) {
             sendViaWebhook(toEmail, subject, text);

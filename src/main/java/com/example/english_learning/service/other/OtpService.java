@@ -29,7 +29,7 @@ public class OtpService {
         otpEntity.setEmail(email);
         otpEntity.setOtp(otp);
         otpEntity.setCreatedAt(LocalDateTime.now());
-        otpEntity.setExpiresAt(LocalDateTime.now().plusMinutes(5)); // hết hạn sau 5 phút
+        otpEntity.setExpiresAt(LocalDateTime.now().plusMinutes(10)); // hết hạn sau 10 phút
         otpEntity.setLastRequestedAt(LocalDateTime.now());
 
         otpRepository.save(otpEntity);
@@ -61,7 +61,8 @@ public class OtpService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "OTP đã hết hạn");
         }
 
-        boolean valid = otpEntity.getOtp().equals(otp);
+        String cleanOtp = otp == null ? "" : otp.trim();
+        boolean valid = otpEntity.getOtp().equals(cleanOtp);
         if (valid) {
             otpRepository.delete(otpEntity); // xoá sau khi dùng
         }
