@@ -21,6 +21,9 @@ public class AIService {
     @Value("${groq.api.key}")
     private String apiKey;
 
+    @Value("${groq.model:openai/gpt-oss-120b}")
+    private String groqModel;
+
     @Autowired
     private RestTemplate restTemplate;
 
@@ -36,7 +39,7 @@ public class AIService {
         String title = (exercise.getTitle() != null) ? "Topic: " + exercise.getTitle() : "";
 
         // Prompt giữ nguyên logic, nhưng thêm chỉ dẫn rõ ràng hơn về JSON cho Llama 3
-        String safeTranscript = transcript.replace("\"", "\\\"");
+        String safeTranscript = (transcript == null ? "" : transcript).replace("\"", "\\\"");
         String prompt = """
                 You are a strict but helpful English writing tutor.
                 
@@ -79,7 +82,7 @@ public class AIService {
 
         // Build Request Body theo chuẩn OpenAI (mà Groq sử dụng)
         Map<String, Object> requestBody = Map.of(
-                "model", "llama-3.3-70b-versatile", // Model rất mạnh và free hiện tại
+                "model", groqModel, // Model hỗ trợ JSON Mode ổn định trên Groq
                 "messages", List.of(
                         // System message giúp model định hình format JSON tốt hơn
                         Map.of("role", "system", "content", "You are a helpful assistant designed to output JSON."),
@@ -117,6 +120,64 @@ public class AIService {
             e.printStackTrace();
             // Fallback: Có thể trả về map lỗi hoặc throw tiếp
             throw new RuntimeException("Lỗi chấm điểm AI (Groq): " + e.getMessage());
+        }
+    }
+
+    public Map<String, Object> translate(String text, String sourceLang, String targetLang) {
+        String API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+        String srcName = "en".equalsIgnoreCase(sourceLang) ? "English"
+                : "vi".equalsIgnoreCase(sourceLang) ? "Vietnamese" : sourceLang;
+        String tgtName = "vi".equalsIgnoreCase(targetLang) ? "Vietnamese"
+                : "en".equalsIgnoreCase(targetLang) ? "English" : targetLang;
+
+        String prompt = """
+                Translate the following text from %s to %s accurately and naturally.
+                Return ONLY a valid JSON object in this format:
+                {"translated": "<translated text>"}
+                
+                Text:
+                %s
+                """.formatted(srcName, tgtName, text == null ? "" : text);
+
+        Map<String, Object> requestBody = Map.of(
+                "model", groqModel,
+                "messages", List.of(
+                        Map.of("role", "system", "content", "You are a professional translator that outputs only JSON."),
+                        Map.of("role", "user", "content", prompt)
+                ),
+                "response_format", Map.of("type", "json_object"),
+                "temperature", 0.2
+        );
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("Authorization", "Bearer " + apiKey);
+
+        try {
+            ResponseEntity<Map> response = restTemplate.postForEntity(
+                    API_URL,
+                    new HttpEntity<>(requestBody, headers),
+                    Map.class
+            );
+
+            Map<String, Object> respBody = response.getBody();
+            List<Map<String, Object>> choices = (List<Map<String, Object>>) respBody.get("choices");
+            Map<String, Object> message = (Map<String, Object>) choices.get(0).get("message");
+            String cleanJson = (String) message.get("content");
+
+            ObjectMapper mapper = new ObjectMapper();
+            Map<String, Object> parsed = mapper.readValue(cleanJson, Map.class);
+            String translated = String.valueOf(parsed.getOrDefault("translated", ""));
+
+            return Map.of(
+                    "original", text == null ? "" : text,
+                    "translated", translated,
+                    "target", targetLang == null ? "vi" : targetLang
+            );
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Lỗi dịch thuật AI (Groq): " + e.getMessage());
         }
     }
 }

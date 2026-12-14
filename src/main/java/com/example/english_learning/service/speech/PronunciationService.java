@@ -13,7 +13,7 @@ public class PronunciationService {
         List<Map<String, Object>> wordSegments = (List<Map<String, Object>>) pythonResult.get("word_segments");
         List<Map<String, Object>> segments = (List<Map<String, Object>>) pythonResult.get("segments");
 
-        if (wordSegments == null || wordSegments.isEmpty() || segments == null) {
+        if (wordSegments == null || wordSegments.isEmpty() || segments == null || segments.isEmpty()) {
             return new PronunciationResult(0, 0, 0, 0);
         }
 
@@ -21,7 +21,7 @@ public class PronunciationService {
                 - ((Number) segments.get(0).get("start")).doubleValue();
 
         int totalWords = wordSegments.size();
-        double wpm = (totalWords / duration) * 60;
+        double wpm = duration > 0 ? (totalWords / duration) * 60 : 0;
 
         double accuracy = wordSegments.stream()
                 .mapToDouble(w -> ((Number) w.get("score")).doubleValue())
